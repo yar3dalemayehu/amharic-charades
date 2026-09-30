@@ -15,7 +15,7 @@ A tiny static web app for playing charades in Amharic. Pick a difficulty, choose
 index.html   page markup
 style.css    styles
 script.js    app logic
-words.js     the word bank (edit this to add or change words)
+words.js     the word bank
 ```
 
 ## Run locally
@@ -32,6 +32,3 @@ npx serve .
 
 ## Editing the word bank
 `words.js` holds four arrays (`easy`, `medium`, `hard`, `extreme`) of `[አማርኛ, English hint]` pairs.
-
-## Using a dictionary API
-Word lookup lives in `poolFor(level)` in `script.js`. To pull words from an API, fetch them on load, fill the `BANK` arrays, then render. When self-hosted there is no sandbox restriction on `fetch()`, though many dictionary APIs need a key or send no CORS headers, in which case call them from a Vercel serverless function in an `/api` folder.

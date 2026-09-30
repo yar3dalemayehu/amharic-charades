@@ -1,10 +1,10 @@
 # የምልክት ጨዋታ · Amharic Charades
 
-A tiny static web app for playing charades in Amharic. Pick a difficulty, choose how many words to draw, and go. No build step, no dependencies.
+A tiny static web app for playing charades in Amharic. Pick a difficulty, choose how many words to draw, and go.
 
 ## Features
 - Four difficulty tiers plus a "My words" tier saved in the browser (localStorage)
-- Word count and ፊደል (syllable) chips on every word, matching the classic charades gestures
+- Word count and syllable chips on every word, matching the classic charades gestures
 - Hide mode: words are blurred until tapped, so you can pass the phone to the actor
 - Timer (1, 2, 3 or 5 minutes) with a beep and vibration at the end
 - Amharic gesture cheat sheet

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Amharic charades word generator: pick a difficulty, draw words, and play with a built-in timer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎭%3C/text%3E%3C/svg%3E">
+<title>የምልክት ጨዋታ | Charades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Noto+Serif+Ethiopic:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>የምልክት ጨዋታ</h1>
+    <p class="sub">ድምፅ ሳይጠቀሙ በምልክት ቃላቶቹን ያስረዱ</p>
+  </header>
+
+  <section class="panel" aria-label="ቅንብር">
+    <div class="field">
+      <span class="lab" id="lvl-lab">ክብደት</span>
+      <div class="pills" id="levels" role="group" aria-labelledby="lvl-lab"></div>
+    </div>
+    <div class="field">
+      <span class="lab" id="cnt-lab">የቃላት ብዛት</span>
+      <div class="stepper" role="group" aria-labelledby="cnt-lab">
+        <button type="button" id="minus" aria-label="ቀንስ">−</button>
+        <output id="count" aria-live="polite">1</output>
+        <button type="button" id="plus" aria-label="ጨምር">+</button>
+      </div>
+    </div>
+    <div class="field toggles">
+      <label><input type="checkbox" id="hide"> ቃላቱን ደብቅ</label>
+      <label><input type="checkbox" id="hint" checked> እንግሊዝኛ ትርጉም አሳይ</label>
+    </div>
+    <button type="button" class="go" id="go">ቃል አውጣ</button>
+  </section>
+
+ 
+
+  <section class="panel timer" id="timer" aria-label="ሰዓት ቆጣሪ">
+    <span class="lab" id="tm-lab">ሰዓት ቆጣሪ</span>
+    <div class="pills" id="mins" role="group" aria-labelledby="tm-lab"></div>
+    <div class="clock" id="clock" role="timer">3:00</div>
+    <div class="clock-note" id="clock-note" role="status"></div>
+    <div class="row">
+      <button type="button" class="btn main" id="tgo">ጀምር</button>
+      <button type="button" class="btn" id="treset">እንደገና</button>
+    </div>
+  </section>
+
+  <details>
+    <summary>የተለመዱ ምልክቶች</summary>
+    <div class="body">
+      <ul class="gestures">
+        <li><b>የቃላት ብዛት</b><span>በጣቶች ቁጥሩን ማሳየት</span></li>
+        <li><b>የድምፅ ብዛት</b><span>ጣቶችን ክንድ ላይ ማስቀመጥ</span></li>
+        <li><b>አጭር ቃል</b><span>አውራ ጣትና ጠቋሚ ጣትን ማቀራረብ</span></li>
+        <li><b>ረጅም ቃል</b><span>ሁለቱን ጣቶች ማራራቅ</span></li>
+        <li><b>የሚመሳሰል ድምፅ</b><span>እጅን ጆሮ ጀርባ ማድረግ</span></li>
+        <li><b>ብዙ ቁጥር</b><span>ሁለቱን ትንሽ ጣቶች ማጣመር</span></li>
+      </ul>
+    </div>
+  </details>
+
+  <details id="custom-box">
+    <summary>የራስዎን ቃላት ይጨምሩ</summary>
+    <div class="body">
+      <p class="hint">በእያንዳንዱ መስመር አንድ ቃል ይጻፉ። የእንግሊዝኛ ፍንጭ ከፈለጉ ከ | በኋላ ይጨምሩ። ለምሳሌ፦ ቡና | coffee</p>
+      <textarea id="custom" aria-label="የራስዎ ቃላት" spellcheck="false"></textarea>
+      <div class="row" style="justify-content:flex-start">
+        <button type="button" class="btn main" id="csave" style="min-width:0">አስቀምጥ</button>
+        <button type="button" class="btn" id="cclear">አጥፋ</button>
+      </div>
+      <p class="status" id="cstatus" role="status"></p>
+    </div>
+  </details>
+</main>
+
+<script src="words.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

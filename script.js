@@ -116,8 +116,8 @@
     elOut.textContent='';
     if(!results.length){
       var msg=(state.level==='mine'&&!custom.length)
-        ? 'የራስዎን ቃላት ከታች ያክሉ።'
-        : 'ደረጃ ይምረጡና «ቃል አውጣ»ን ይንኩ።';
+        ? 'የራስዎን ቃላት ከታች ያጨምሩ።'
+        : 'ክብደት ይምረጡና «ቃል አውጣ»ን ይንኩ።';
       elOut.appendChild(el('p','empty',msg));
       return;
     }

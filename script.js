@@ -11,7 +11,7 @@
 
   var BANK=window.CHARADES_BANK||{easy:[],medium:[],hard:[],extreme:[]};
 
-  /* Word source. Swap this for a fetch() to a dictionary API if you host the page yourself. */
+  /* Word source. */
   function poolFor(level){
     return level==='mine' ? custom : (BANK[level]||[]);
   }
@@ -44,7 +44,7 @@
   var $=function(id){return document.getElementById(id);};
   var elLevels=$('levels'),elCount=$('count'),elOut=$('out');
 
-  /* ---------- helpers ---------- */
+ 
   function shuffle(a){
     for(var i=a.length-1;i>0;i--){
       var j=Math.floor(Math.random()*(i+1));
@@ -68,7 +68,6 @@
     return e;
   }
 
-  /* ---------- drawing words (no repeats until the pool is used up) ---------- */
   function draw(level,n){
     var pool=poolFor(level);
     if(!pool.length) return [];
@@ -111,13 +110,13 @@
     });
   }
 
-  /* ---------- results ---------- */
+  
   function renderResults(){
     elOut.textContent='';
     if(!results.length){
       var msg=(state.level==='mine'&&!custom.length)
-        ? 'የራስዎን ቃላት ከታች ያክሉ።'
-        : 'ደረጃ ይምረጡና «ቃል አውጣ»ን ይንኩ።';
+        ? 'የራስዎን ቃላት ከታች ያጨምሩ።'
+        : 'ክብደት ይምረጡና «ቃል አውጣ»ን ይንኩ።';
       elOut.appendChild(el('p','empty',msg));
       return;
     }
@@ -163,7 +162,7 @@
     }
   }
 
-  /* ---------- controls ---------- */
+  
   function setCount(n){
     state.count=Math.min(10,Math.max(1,n));
     elCount.textContent=state.count;persist();
@@ -180,7 +179,7 @@
   });
   $('hint').addEventListener('change',function(e){state.hint=e.target.checked;persist();renderResults();});
 
-  /* ---------- custom words ---------- */
+  
   var elCustom=$('custom'),elCStatus=$('cstatus');
   function customToText(){
     return custom.map(function(c){return c[1]?c[0]+' | '+c[1]:c[0];}).join('\n');
